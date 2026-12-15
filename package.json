@@ -1,0 +1,24 @@
+{
+  "name": "hamburgueria-fb",
+  "version": "1.0.0",
+  "description": "Produzido por Mwelo Aku",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx tailwindcss -i ./styles/styles.css -o ./styles/output.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jcassulew-fb/Hamburgueria-FB.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jcassulew-fb/Hamburgueria-FB/issues"
+  },
+  "homepage": "https://github.com/jcassulew-fb/Hamburgueria-FB#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}
