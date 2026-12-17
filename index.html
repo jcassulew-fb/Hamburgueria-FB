@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
     <link rel="stylesheet" href="styles/output.css">
 
     <title>FB Hambugueria - A melhor hambugueria servindo você</title>
@@ -20,11 +22,223 @@
             />
 
             <h1 class="text-3xl mt-4 mb-2 font-bold text-white">Hamburgueria-FB</h1>
+            <span class="text-white font-medium">Rua 11 do Centro da Cidade Vila Nova</span>
+            <div class="bg-green-600 px-4 py-1 rounded-lg mt-5" id="data-span">
+                <span class="text-white font-medium"> Seg à Dom - 18:00 às 22:00</span>
+
+            </div>
 
         </div>
 
      </header>
 
     <!-- Fim do Header -->
+    <h2 class="mx-auto box-border w-full max-w-full px-6 whitespace-normal text-xl sm:text-2xl md:text-5xl font-bold text-center mt-9 mb-6 break-words">
+  Conheça o nosso menu <br> E faça seu pedido!
+</h2>
+
+<!--INICIO DO MENU-->
+<div id="menu">
+
+    <!--Produto Item-->
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-7 md:gap-10 max-auto max-w-7xl px-8 mb-16">
+        <div class="flex gap-2">
+            <img 
+            src="./assets/hamb-1.png"
+            alt="Hamburger Smash"
+            class="w-28 h-28 rounded-md hover:scale-110 hover:rotate-2 duration-300"
+            />
+
+            <div>
+                <p class="font-bold">Hamburger Smash</p>
+                <p class="text-sm">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+
+                <div class="flex items-center gap-2 justify-between mt-3">
+                    <P class="font-bold text-lg">1500 Kz</P>
+                    <button class="bg-gray-900 px-5 rounded add-to-cart-btn" 
+                    data-name="Hamburger Smash" 
+                    data-price="1500">
+                        <i class="fa fa-cart-plus text-lg text-white"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+  
+    <!--Produto fim Item-->
+
+    <!--Produto Item-->
+    
+        <div class="flex gap-2">
+            <img 
+            src="./assets/hamb-2.png"
+            alt="Hamburger Duplo"
+            class="w-28 h-28 rounded-md hover:scale-110 hover:rotate-2 duration-300"
+            />
+
+            <div>
+                <p class="font-bold">Hamburger Duplo</p>
+                <p class="text-sm">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+
+                <div class="flex items-center gap-2 justify-between mt-3">
+                    <P class="font-bold text-lg">1800 Kz</P>
+                    <button class="bg-gray-900 px-5 rounded add-to-cart-btn" 
+                    data-name="Hamburger Duplo" 
+                    data-price="1800">
+                        <i class="fa fa-cart-plus text-lg text-white"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    <!--Produto fim Item-->
+
+      <!--Produto Item-->
+    
+        <div class="flex gap-2">
+            <img 
+            src="./assets/hamb-3.png"
+            alt="Hamburger Triplo"
+            class="w-28 h-28 rounded-md hover:scale-110 hover:rotate-2 duration-300"
+            />
+
+            <div>
+                <p class="font-bold">Hamburger Triplo</p>
+                <p class="text-sm">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+
+                <div class="flex items-center gap-2 justify-between mt-3">
+                    <P class="font-bold text-lg">2000 Kz</P>
+                    <button class="bg-gray-900 px-5 rounded add-to-cart-btn" 
+                    data-name="Hamburger Triplo" 
+                    data-price="2000">
+                        <i class="fa fa-cart-plus text-lg text-white"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    <!--Produto fim Item-->
+
+
+          <!--Produto Item-->
+    
+        <div class="flex gap-2">
+            <img 
+            src="./assets/hamb-4.png"
+            alt="Hamburger Quadro"
+            class="w-28 h-28 rounded-md hover:scale-110 hover:rotate-2 duration-300"
+            />
+
+            <div>
+                <p class="font-bold">Hamburger Quadro</p>
+                <p class="text-sm">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+
+                <div class="flex items-center gap-2 justify-between mt-3">
+                    <P class="font-bold text-lg">2500 Kz</P>
+                    <button class="bg-gray-900 px-5 rounded add-to-cart-btn" 
+                    data-name="Hamburger Quadro" 
+                    data-price="2500">
+                        <i class="fa fa-cart-plus text-lg text-white"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    <!--Produto fim Item-->
+    </main>
+
+    <!--div bebidas inicio-->
+    <div class="max-auto max-w-7xl px-8 my-2">
+        <h2 class="font-bold text-3xl">
+            Bebidas
+        </h2>
+    </div>
+    <!--div bebidas fim-->
+
+    <!--GRID BEBIDAS-->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-7 md:gap-10 max-auto max-w-7xl px-8 mb-24" id="menu">
+                  <!--Bebida 1-->
+    
+        <div class="flex gap-2 w-full">
+            <img 
+            src="./assets/refri-1.png"
+            alt="Coca-Cola"
+            class="w-28 h-28 rounded-md hover:scale-110 hover:rotate-2 duration-300"
+            />
+
+            <div class="w-full">
+                <p class="font-bold">Coca-Cola</p>
+        
+                <div class="flex items-center gap-2 justify-between mt-3">
+                    <P class="font-bold text-lg">500 Kz</P>
+                    <button class="bg-gray-900 px-5 rounded add-to-cart-btn" 
+                    data-name="Coca-Cola" 
+                    data-price="500">
+                        <i class="fa fa-cart-plus text-lg text-white"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    <!--Fim de Bebida 1-->
+
+
+    <!--Bebida 2-->
+    
+        <div class="flex gap-2 w-full">
+            <img 
+            src="./assets/refri-2.png"
+            alt="Coca-Cola"
+            class="w-28 h-28 rounded-md hover:scale-110 hover:rotate-2 duration-300"
+            />
+
+            <div class="w-full">
+                <p class="font-bold">Guarana</p>
+        
+                <div class="flex items-center gap-2 justify-between mt-3">
+                    <P class="font-bold text-lg">500 Kz</P>
+                    <button class="bg-gray-900 px-5 rounded add-to-cart-btn" 
+                    data-name="Guarana" 
+                    data-price="500">
+                        <i class="fa fa-cart-plus text-lg text-white"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+  <!--Fim de Bebida 2-->
+
+    </div>
+
+     <!--FIM GRID BEBIDAS-->
+
+</div>
+<!--FIM DO MENU-->
+
+<!--CARRINHO FOOTER-->
+
+<footer class="w-full bg-red-500 py-2 fixed bottom-0 z-40 items-center justify-center px-8">
+    <button class="flex items-center gap-2 text-white font-bold"
+    id="cart-btn">
+        (<span id="cart-count">2</span>) 
+        Ver Carrinho
+        <i class="fa fa-cart-plus text-white"></i>
+    </button>
+
+</footer>
+
+
+<!--FIM CARRINHO FOOTER-->
+
 </body>
 </html>
