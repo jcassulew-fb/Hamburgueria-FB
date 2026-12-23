@@ -124,13 +124,57 @@ addressInput.addEventListener("input", function(event) {
        }
     })   
 
+    //Finalizar pedido
+
     checkoutBtn.addEventListener("click", function() {
+
+        const isOpen = checkRestaurantOpen();
+        if (!isOpen){
+             alert("O restaurante está fechado. Por favor, faça seu pedido entre 18h e 22h.")
+            Return;
+    }
+
         if (cart.length === 0) return alert("O carrinho está vazio. Adicione itens antes de finalizar a compra.");
         if (addressInput.value === ""){
             addressWarn.classList.remove("hidden")
              addressInput.classList.add("border-red-500") 
              return;
         }
-    })
 
-    function checkResta
+        //Enviar o pedido para api do whatsapp
+        const cartItems = cart.map((item) => {
+            return (
+            
+            `${item.name} Quantidade: (${item.quantity}) Preço: ${item.price.toFixed(0)} Kz |`
+        )
+    }).join("");
+
+    const message =encodeURIComponent(cartItems)
+    const phone="24493549405"
+
+    window.open(`https://wa.me/${phone}?text=${message} Enderço: ${addressInput.value}`, "_blank")
+
+    cart = [];
+    updateCardModal();
+
+})
+
+
+
+
+//Verificar se o restaurante está aberto
+    function checkRestaurantOpen(){
+        const data = new Date();
+        const hora = data.getHours();
+        return hora >= 18 && hora < 24; // Retorna true se estiver entre 18h e 22h
+    }
+    
+    const spanItem = document.getElementById("date-span")
+    const isOpen = checkRestaurantOpen();
+    if (isOpen){
+        spanItem.classList.remove("bg-red-500");
+        spanItem.classList.add("bg-green-500")
+    } else{
+        spanItem.classList.remove("bg-green-500");
+        spanItem.classList.add("bg-red-500")    
+    }
