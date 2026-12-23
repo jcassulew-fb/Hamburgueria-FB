@@ -77,7 +77,9 @@ function updateCardModal() {
                     <p class="font-medium mt-2">${item.price.toFixed(0)} Kz</p>
                 </div>
 
-                <button>Remover</button>
+                <button class="remove-from-cart-btn" data-name="${item.name}">
+                Remover
+                </button>
 
             </div>
             
@@ -89,3 +91,46 @@ function updateCardModal() {
     cartTotal.textContent = total.toFixed(2);
     cartCount.textContent = count;
 }
+
+//Remover item do carrinho
+cartItemsContainer.addEventListener("click", function(event) {
+    if (event.target.classList.contains("remove-from-cart-btn")) {
+        const name = event.target.getAttribute("data-name");
+        removeItemCart(name);
+    }
+});
+
+function removeItemCart(name) {
+    const index = cart.findIndex(item => item.name === name);
+    if (index !== -1) {
+        const item = cart[index];
+        if (item.quantity > 1) {
+            item.quantity -= 1;
+            updateCardModal();
+            return;
+        } else {
+            cart.splice(index, 1);
+             updateCardModal();
+        }
+    }
+}
+
+addressInput.addEventListener("input", function(event) {
+    let inputValue = event.target.value;
+
+    if(inputValue !== ""){
+        addressWarn.classList.add("hidden")
+        addressInput.classList.remove("border-red-500") 
+       }
+    })   
+
+    checkoutBtn.addEventListener("click", function() {
+        if (cart.length === 0) return alert("O carrinho está vazio. Adicione itens antes de finalizar a compra.");
+        if (addressInput.value === ""){
+            addressWarn.classList.remove("hidden")
+             addressInput.classList.add("border-red-500") 
+             return;
+        }
+    })
+
+    function checkResta
