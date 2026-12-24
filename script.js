@@ -130,32 +130,69 @@ addressInput.addEventListener("input", function(event) {
 
         const isOpen = checkRestaurantOpen();
         if (!isOpen){
-             alert("O restaurante está fechado. Por favor, faça seu pedido entre 18h e 22h.")
-            Return;
-    }
+            Toastify({
+                        text: "Ops o restaurante esta fechado!",
+                        duration: 3000,
+                        close: true,
+                        gravity: "top",
+                        position: "right",
+                        stopOnFocus: true,
+                        style: {
+                         background: "#ef4444",
+                     },
+            }).showToast();
 
-        if (cart.length === 0) return alert("O carrinho está vazio. Adicione itens antes de finalizar a compra.");
+        return;
+        }
+
+       if (cart.length === 0) {
+             Toastify({
+                        text: "O carrinho está vazio. Adicione itens!",
+                        duration: 3000,
+                        close: true,
+                        gravity: "top",
+                        position: "right",
+                        stopOnFocus: true,
+                        style: {
+                         background: "#ef4444",
+                     },
+            }).showToast();
+
+    return;
+}
+
         if (addressInput.value === ""){
             addressWarn.classList.remove("hidden")
              addressInput.classList.add("border-red-500") 
              return;
         }
 
-        //Enviar o pedido para api do whatsapp
-        const cartItems = cart.map((item) => {
-            return (
-            
-            `${item.name} Quantidade: (${item.quantity}) Preço: ${item.price.toFixed(0)} Kz |`
-        )
-    }).join("");
+    //Enviar o pedido para api do whatsapp
+const cartItems = cart.map((item, index) =>
+    `${item.name} - Quantidade: ${item.quantity} -Preço unitário: ${item.price.toFixed(0)} Kz | `
+).join("");
 
-    const message =encodeURIComponent(cartItems)
-    const phone="24493549405"
+const total = cart.reduce(
+    (soma, item) => soma + item.price * item.quantity,
+    0
+);
 
-    window.open(`https://wa.me/${phone}?text=${message} Enderço: ${addressInput.value}`, "_blank")
+const message =
+    `Olá, FB Hamburguer! Gostaria de fazer este pedido: | ` +
+    `${cartItems}` +
+    `TOTAL: ${total.toFixed(0)} Kz |       ...... ` +
+    `Meu Endereço: ${addressInput.value} | ` +
+    `----Obrigado!---`;
 
-    cart = [];
-    updateCardModal();
+const phone = "24493549405";
+
+window.open(
+    `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+    "_blank"
+);
+
+cart = [];
+updateCardModal();
 
 })
 
@@ -166,7 +203,7 @@ addressInput.addEventListener("input", function(event) {
     function checkRestaurantOpen(){
         const data = new Date();
         const hora = data.getHours();
-        return hora >= 18 && hora < 24; // Retorna true se estiver entre 18h e 22h
+        return hora >= 18 && hora < 22; // Retorna true se estiver entre 18h e 22h
     }
     
     const spanItem = document.getElementById("date-span")
