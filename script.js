@@ -184,7 +184,7 @@ const message =
     `Meu Endereço: ${addressInput.value} | ` +
     `----Obrigado!---`;
 
-const phone = "2449999999";
+const phone = "244935469405";
 
 window.open(
     `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
