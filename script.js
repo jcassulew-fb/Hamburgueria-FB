@@ -203,7 +203,7 @@ updateCardModal();
     function checkRestaurantOpen(){
         const data = new Date();
         const hora = data.getHours();
-        return hora >= 18 && hora < 24; // Retorna true se estiver entre 18h e 22h
+        return hora >= 18 && hora < 01; // Retorna true se estiver entre 18h e 22h
     }
     
     const spanItem = document.getElementById("date-span")
